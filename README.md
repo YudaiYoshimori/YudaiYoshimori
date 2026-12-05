@@ -5,7 +5,20 @@
 
 > 各リポジトリのデータは、公開データセットまたは同梱の生成器で作った架空のデータです。実在の企業・顧客のデータは含みません。
 
-## Projects
+## ⭐ Featured Project
+
+### [自販機のおすすめ飲料ランキング（DeepFM）](https://github.com/YudaiYoshimori/vending-recommendation-deepfm)
+自販機ごとに「どの飲料を何コラム入れるか」と「時間帯ごとの表示順」を決める推薦システム。
+モデル開発だけでなく、学習・検証・推論・監視・API 配信までを一つのパイプラインとして設計しています。
+
+- **モデル**: 立地・時間帯・気温予報・直近の販売から、DeepFM で販売本数を予測。在庫があった時間を露出量にした Poisson 損失で、売り切れの影響を抑える
+- **MLOps**: Databricks Jobs で定期学習し、MLflow で過去モデル（champion）と比較してから登録。Feature Store、データプロファイリング、ドリフト検知まで実装
+- **配信**: バッチ推論の結果を S3 に書き出し、FastAPI（AWS ECS）から配信。GitHub Actions で lint / test / deploy のワークフローを用意（実環境へのデプロイは未確認）
+- **評価**（架空データ・3シード平均）: NDCG@5 は人気順 0.918、FM 0.927 に対し DeepFM 0.953。生成器の真の需要で採点した配置の販売本数は理想比 0.988
+
+`Python` `TensorFlow` `Databricks` `MLflow` `Feature Store` `FastAPI` `AWS` `GitHub Actions`
+
+## Other Projects
 
 ### [Bayesian AB Testing Dashboard](https://github.com/YudaiYoshimori/bayesian-abtest-dashboard)
 A/B テストの結果をベイズ推定で評価し、施策の採用・棄却の判断を助ける Streamlit アプリ。
@@ -16,16 +29,6 @@ A/B テストの結果をベイズ推定で評価し、施策の採用・棄却�
 - CSV / Excel のアップロード、ガードレール指標の監視、Docker での起動に対応
 
 `Python` `NumPyro` `Streamlit` `Docker`
-
-### [自販機のおすすめ飲料ランキング（DeepFM）](https://github.com/YudaiYoshimori/vending-recommendation-deepfm)
-自販機ごとに「どの飲料を何コラム入れるか」と「時間帯ごとの表示順」を決める推薦システム。
-
-- 立地・時間帯・気温予報・直近の販売から、DeepFM で販売本数を予測（在庫時間を露出量にした Poisson 損失）
-- 学習・検証・バッチ推論・ドリフト検知までを Databricks Jobs / MLflow / Feature Store 向けに設計
-- 推論結果を FastAPI で配信し、GitHub Actions で CI/CD
-- 架空データの評価で、人気順や FM と比べて NDCG@5 などが改善することを確認
-
-`Python` `TensorFlow` `Databricks` `MLflow` `FastAPI` `AWS` `GitHub Actions`
 
 ### [ユーザー単位の LTV 予測モデル](https://github.com/YudaiYoshimori/ltv-prediction-bayes)
 購買履歴から、顧客ごとの翌月の購買確率と 1 年間の CLTV を推定するモデル。
