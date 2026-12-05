@@ -5,7 +5,7 @@
 
 > 各リポジトリのデータは、公開データセットまたは同梱の生成器で作った架空のデータです。実在の企業・顧客のデータは含みません。
 
-## ⭐ Featured Project
+##　Featured Project
 
 ### [自販機のおすすめ飲料ランキング（DeepFM）](https://github.com/YudaiYoshimori/vending-recommendation-deepfm)
 自販機ごとに「どの飲料を何コラム入れるか」と「時間帯ごとの表示順」を決める推薦システム。
